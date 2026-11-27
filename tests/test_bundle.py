@@ -9,7 +9,7 @@ import unittest
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-CLI = REPOSITORY / "skills/cntx-handoff/scripts/cntx_bundle.py"
+CLI = REPOSITORY / "skills/share-context/scripts/cntx_bundle.py"
 TRANSCRIPT = [
     {"role": "user", "text": "Grüße! Please check the manifest."},
     {"role": "assistant", "text": "The file is ready.", "phase": "final"},

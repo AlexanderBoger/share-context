@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack, inspect, or restore a plaintext CNTX 0.2 handoff."""
+"""Pack, inspect, or restore a plaintext CNTX 0.2 context bundle."""
 
 import argparse
 import base64
