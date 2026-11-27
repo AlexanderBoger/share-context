@@ -1,25 +1,44 @@
 # Share Context
 
-Send a single `.cntx` file to continue a task in a fresh Claude or ChatGPT chat. It carries the visible conversation, a note on where to pick up, and copies of the files you chose to include. The receiving chat can recover the included files byte for byte, even from a different account.
+**Send one file and let a friend pick up where you left off in ChatGPT or Claude.**
 
-## Try it
+A `.cntx` file brings the conversation, the files you choose, and the next step into a fresh chat.
 
-1. Download `share-context-skill.zip` and `packing-demo.cntx` from [the latest release](https://github.com/AlexanderBoger/share-context/releases/latest). The sample contains synthetic data.
-2. Install the skill for your chat once.
-   - **Claude** — Open **Customize → Skills**, select **+**, then **Create skill → Upload a skill**. Upload the ZIP. Skills require code execution. [Claude instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-   - **ChatGPT** — In an eligible workspace, go to **Plugins → Skills → Add → Upload from your computer** and upload the ZIP. Access depends on your workspace settings. [ChatGPT instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-   - **Codex** — Extract the `share-context` folder into `~/.agents/skills/` or your repository’s `.agents/skills/`. Invoke the skill as `$share-context`. [Codex instructions](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
-3. Open a fresh chat, attach `packing-demo.cntx`, and ask, “Continue from this `.cntx`. Tell me which files you recovered and what comes next.”
+[Download the skill ZIP](https://github.com/AlexanderBoger/share-context/releases/latest/download/share-context-skill.zip) · [Download the demo .cntx](https://github.com/AlexanderBoger/share-context/releases/latest/download/packing-demo.cntx)
 
-Then ask, “Use a 33 kg limit and update the dispatch note. Keep the delivery time.” The expected plan uses 2 A, 1 B, and 2 C crates for 149 units at 33 kg and a cost of 275, with delivery Friday at 14:00.
+## 1. Install the skill once
 
-A previous bundle with a raw `.cntx` suffix was tested in a fresh ChatGPT web chat. Direct upload of the suffix in Claude remains unverified. If an uploader rejects `.cntx`, rename the same file to `.cntx.json` and retry.
+Upload `share-context-skill.zip` as a ZIP. Pick the app you use.
 
-## Share your own context
+- **Claude** — Go to **Customize → Skills → + → Create skill → Upload a skill**. Select the ZIP and switch on the new skill. If **Skills** is missing on a personal account, turn on **Create and edit files** under **Settings → Capabilities**. Claude supports skills on its free plan. [Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- **ChatGPT** — Go to **Plugins → Skills → Add → Upload from your computer**. Select the ZIP. The **Skills** tab is available in eligible workspaces. If you don't see it, you can use Claude. [ChatGPT help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
-In the original chat, ask “Export this task to a `.cntx` file. Include `notes.txt` and `estimates.xlsx`.” Review the resulting file before sending it. Your friend can attach it in a fresh chat and ask it to continue. The export can include the conversation and files the exporter can access. The recipient’s chat supplies the model, tools, and permissions.
+## 2. Try opening a .cntx file
 
-The same workflow runs locally with Python 3.8 or later. In `transcript.json`, put the selected messages in order as a JSON array. Each message has a `role` (`user` or `assistant`) and `text`. Assistant messages can also include `phase` (`progress` or `final`). Repeat `--file` for each attachment.
+Start a new chat, attach `packing-demo.cntx`, and send this message.
+
+```text
+Use Share Context to open this file. Which file did you recover, and when is the delivery?
+```
+
+The chat should report one recovered file, `packing-demo.cntx.json`, and a delivery time of **Friday at 14:00**. If the app rejects the `.cntx` upload, try renaming the demo to `demo-upload.cntx.json` and attaching it again.
+
+## 3. Share your own chat
+
+Open the chat you want to share. Attach any files you want to include if they aren't already there. Then send this message with your own filename, or leave out the last sentence if there are no files to include.
+
+```text
+Use Share Context to export this chat as a .cntx file with a short note on where to pick up. Include notes.txt.
+```
+
+Download the `.cntx` file the chat gives you. Review it before sending it because anyone with a copy can read its contents. Your friend can install the skill, open a new chat, attach your file, and ask **“Use Share Context to continue from this file.”**
+
+<details>
+<summary>Codex and command-line setup</summary>
+
+**Codex** — Extract the `share-context` folder into `~/.agents/skills/` or your repository’s `.agents/skills/`. Invoke it as `$share-context`. [Codex instructions](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+**Command line** — Use Python 3.8 or later. Save the messages in `transcript.json` as a JSON array in conversation order. Each message has a `role` (`user` or `assistant`) and `text`. Assistant messages can also include `phase` (`progress` or `final`). Repeat `--file` for each attachment.
 
 ```sh
 script=skills/share-context/scripts/cntx_bundle.py
@@ -28,19 +47,8 @@ python3 "$script" inspect shared-context.cntx
 python3 "$script" restore shared-context.cntx restored
 ```
 
-`restore` writes `transcript.json`, `resume.json`, and the `attachments/` directory to a new destination. To try those commands with the repository sample, use [`examples/packing-demo.cntx`](examples/packing-demo.cntx) in place of `shared-context.cntx`.
+`restore` writes `transcript.json`, `resume.json`, and an `attachments/` folder to a new destination. You can use [`examples/packing-demo.cntx`](examples/packing-demo.cntx) to try `inspect` and `restore`.
 
-## What the file carries
+The `.cntx` 0.2 format uses UTF-8 JSON and Base64 file data. The restore utility checks each attachment’s length and SHA-256. It limits the bundle and the total extracted files to 64 MiB each. The receiving chat supplies its own model, tools, and permissions. The file includes the visible messages and selected files the exporter can access. Private reasoning and account memory stay with the provider.
 
-Version 0.2 uses UTF-8 JSON under the `.cntx` extension. It stores the transcript alongside a manifest and Base64-encoded file bytes keyed by SHA-256. The restore utility checks each attachment’s length and SHA-256 before writing it. The utility limits both the bundle and total extracted attachments to 64 MiB each. The bundle is plaintext, and anyone with a copy can read the messages and extract the files. Model weights, private reasoning, account memory, and provider-side session state stay with the provider.
-
-## Download counts
-
-GitHub reports a `download_count` per uploaded release asset. The skill ZIP and demo bundle each have their own count. Query each release to track skill ZIP downloads over time. People can download a file more than once, and a download count cannot measure installs. [Release assets API](https://docs.github.com/en/rest/releases/assets)
-
-```sh
-gh api --paginate repos/AlexanderBoger/share-context/releases \
-  --jq '.[] | .tag_name as $tag | .assets[] | [$tag, .name, .download_count] | @tsv'
-```
-
-Repository owners and collaborators with push access can also see 14 days of full-clone activity under **Insights → Traffic**. [GitHub traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository)
+</details>
