@@ -1,37 +1,65 @@
-# Share Context
+<h1 align="center">ShareContext</h1>
 
-**Send one file and let a friend pick up where you left off in ChatGPT or Claude.**
+<p align="center"><strong>Send an AI chat as a file. Pick up where it left off.</strong></p>
 
-A `.cntx` file brings the conversation, the files you choose, and the next step into a fresh chat.
+<p align="center">
+  <a href="https://github.com/AlexanderBoger/share-context/releases/latest/download/share-context-skill.zip"><strong>Download the skill</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AlexanderBoger/share-context/releases/latest/download/packing-demo.cntx">Try the demo file</a>
+</p>
 
-[Download the skill ZIP](https://github.com/AlexanderBoger/share-context/releases/latest/download/share-context-skill.zip) · [Download the demo .cntx](https://github.com/AlexanderBoger/share-context/releases/latest/download/packing-demo.cntx)
+A `.cntx` file carries the conversation, the files you choose, and a note on what to do next. Open it in a fresh ChatGPT or Claude chat.
 
-## 1. Install the skill once
+```mermaid
+flowchart LR
+    accTitle: How ShareContext works
+    accDescr: Export a chat to a .cntx file, then open the file in a new chat to continue.
+    chat("Original chat") --> bundle[".cntx file"] --> resume("Fresh chat")
+    classDef session fill:#F1F4FF,color:#18244B,stroke:#A1AED3
+    classDef file fill:#2457FF,color:#FFFFFF,stroke:#2457FF
+    class chat,resume session
+    class bundle file
+```
 
-Upload `share-context-skill.zip` as a ZIP. Pick the app you use.
+## Quick start
+
+### 1. Install the skill
+
+Upload `share-context-skill.zip` as a ZIP in the app you use.
 
 - **Claude** — Go to **Customize → Skills → + → Create skill → Upload a skill**. Select the ZIP and switch on the new skill. If **Skills** is missing on a personal account, turn on **Create and edit files** under **Settings → Capabilities**. Claude supports skills on its free plan. [Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - **ChatGPT** — Go to **Plugins → Skills → Add → Upload from your computer**. Select the ZIP. The **Skills** tab is available in eligible workspaces. If you don't see it, you can use Claude. [ChatGPT help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
-## 2. Try opening a .cntx file
+### 2. Open the demo
 
-Start a new chat, attach `packing-demo.cntx`, and send this message.
+Start a new chat, attach `packing-demo.cntx`, and ask:
 
 ```text
 Use Share Context to open this file. Which file did you recover, and when is the delivery?
 ```
 
-The chat should report one recovered file, `packing-demo.cntx.json`, and a delivery time of **Friday at 14:00**. If the app rejects the `.cntx` upload, try renaming the demo to `demo-upload.cntx.json` and attaching it again.
+You should see one recovered file, `packing-demo.cntx.json`, and a delivery time of **Friday at 14:00**.
 
-## 3. Share your own chat
+> [!TIP]
+> If your app rejects the `.cntx` upload, rename the file to `packing-demo.cntx.json` and attach it again.
 
-Open the chat you want to share. Attach any files you want to include if they aren't already there. Then send this message with your own filename, or leave out the last sentence if there are no files to include.
+## Share your own chat
+
+Open the chat you want to share. Attach any files you want to include if they aren't already there, then ask:
 
 ```text
-Use Share Context to export this chat as a .cntx file with a short note on where to pick up. Include notes.txt.
+Use Share Context to export this chat as a .cntx file. Include notes.txt and a short note on where to pick up.
 ```
 
-Download the `.cntx` file the chat gives you. Review it before sending it because anyone with a copy can read its contents. Your friend can install the skill, open a new chat, attach your file, and ask **“Use Share Context to continue from this file.”**
+Download the file and review it before sharing. Anyone with a copy can read its contents.
+
+## Continue from a file
+
+Install the skill, attach the `.cntx` file in a fresh chat, and ask:
+
+```text
+Use Share Context to continue from this file.
+```
 
 <details>
 <summary>Codex and command-line setup</summary>
