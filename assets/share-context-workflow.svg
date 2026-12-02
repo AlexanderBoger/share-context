@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="266" viewBox="0 0 800 266" role="img" aria-labelledby="title description">
+  <title id="title">ShareContext workflow</title>
+  <desc id="description">Export an original chat as a .cntx file with chat history, selected files and the next step. Open that file in a fresh chat.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#F7F9FF"/>
+      <stop offset="1" stop-color="#E9EFFF"/>
+    </linearGradient>
+    <linearGradient id="file" x2="1" y2="1">
+      <stop stop-color="#244EED"/>
+      <stop offset="1" stop-color="#1939BB"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#4662C4" opacity=".16"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="264" rx="25" fill="url(#background)" stroke="#BCCBF0"/>
+  <rect x="239" y="16" width="322" height="234" rx="20" fill="url(#dots)"/>
+
+  <g fill="none" stroke="#4E68C6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M225 131h38m-9-9 9 9-9 9"/>
+    <path d="M537 131h38m-9-9 9 9-9 9"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <g>
+      <rect x="27" y="58" width="188" height="152" rx="19" fill="#CFDBFA"/>
+      <rect x="26" y="53" width="188" height="152" rx="19" fill="#FFFFFF" stroke="#CDDAF6"/>
+      <path d="M50 78h77a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9H62l-12 8v-8a9 9 0 0 1-9-9v-8a9 9 0 0 1 9-9z" fill="#DCE6FF"/>
+      <path d="M105 115h83a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9v8l-12-8h-71a9 9 0 0 1-9-9v-8a9 9 0 0 1 9-9z" fill="#EDEFFD"/>
+      <path d="M54 91h51m5 37h67" fill="none" stroke="#738AC8" stroke-width="3" stroke-linecap="round"/>
+      <text x="120" y="179" fill="#182B59" font-size="24" font-weight="700" text-anchor="middle">Original chat</text>
+    </g>
+
+    <g>
+      <rect x="279" y="30" width="248" height="214" rx="22" fill="#2842B1" opacity=".22"/>
+      <rect x="276" y="23" width="248" height="214" rx="22" fill="url(#file)"/>
+      <g fill="none" stroke="#E3EBFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M307 45h18l10 10v19a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3V48a3 3 0 0 1 3-3z"/>
+        <path d="M325 45v10h10"/>
+      </g>
+      <text x="347" y="73" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="34" font-weight="700" letter-spacing="-1">.cntx</text>
+      <path d="M304 93h192" stroke="#ADBEFF" opacity=".6"/>
+      <g fill="none" stroke="#E3EBFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M304 114h19v12h-12l-7 5z"/>
+        <path d="m307 153 9-9a5 5 0 0 1 7 7l-11 11a4 4 0 0 1-6-6l9-9"/>
+        <path d="M303 191h20m-7-7 7 7-7 7"/>
+      </g>
+      <g fill="#FFFFFF" font-size="23" font-weight="550">
+        <text x="337" y="131">Chat history</text>
+        <text x="337" y="165">Selected files</text>
+        <text x="337" y="199">Next step</text>
+      </g>
+    </g>
+
+    <g>
+      <rect x="587" y="58" width="188" height="152" rx="19" fill="#CFDBFA"/>
+      <rect x="586" y="53" width="188" height="152" rx="19" fill="#FFFFFF" stroke="#CDDAF6"/>
+      <path d="M611 78h93a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9h-81l-12 8v-8a9 9 0 0 1-9-9V87a9 9 0 0 1 9-9z" fill="#DCE6FF"/>
+      <path d="M622 87h9l5 5v8h-14z" fill="none" stroke="#4160C4" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M643 93h50" fill="none" stroke="#738AC8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M672 115h75a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9v8l-12-8h-63a9 9 0 0 1-9-9v-8a9 9 0 0 1 9-9z" fill="#EDEFFD"/>
+      <path d="M677 128h50" fill="none" stroke="#738AC8" stroke-width="3" stroke-linecap="round"/>
+      <text x="680" y="179" fill="#182B59" font-size="24" font-weight="700" text-anchor="middle">Fresh chat</text>
+    </g>
+  </g>
+</svg>

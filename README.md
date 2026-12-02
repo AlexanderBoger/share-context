@@ -10,16 +10,9 @@
 
 A `.cntx` file carries the conversation, the files you choose, and a note on what to do next. Open it in a fresh ChatGPT or Claude chat.
 
-```mermaid
-flowchart LR
-    accTitle: How ShareContext works
-    accDescr: Export a chat to a .cntx file, then open the file in a new chat to continue.
-    chat("Original chat") --> bundle[".cntx file"] --> resume("Fresh chat")
-    classDef session fill:#F1F4FF,color:#18244B,stroke:#A1AED3
-    classDef file fill:#2457FF,color:#FFFFFF,stroke:#2457FF
-    class chat,resume session
-    class bundle file
-```
+<p align="center">
+  <img src="assets/share-context-workflow.svg" alt="Original chat → .cntx file with chat history, selected files, and next step → fresh chat" width="800">
+</p>
 
 ## Quick start
 
